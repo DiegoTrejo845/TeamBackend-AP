@@ -78,6 +78,7 @@ Todos los errores responden con el siguiente formato:
 2. Selecciona el environment **EventHub Local**.
 3. Reinicia el servidor (`npm run dev`) para volver a los datos del seed.
 4. Clic derecho en la colección -> **Run collection** -> **Run**.
+**Credenciales de prueba:** `admin` / `Admin#2026` y `organizador` / `Organiza#2026`.
 
 ## Equipo y flujo de trabajo
 
