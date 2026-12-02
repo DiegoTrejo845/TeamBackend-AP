@@ -1,4 +1,5 @@
 const express = require('express');
+const language = require('./middlewares/language');
 const routes = require('./routes');
 const logger = require('./middlewares/logger');
 const notFound = require('./middlewares/notFound');
@@ -12,6 +13,7 @@ const app = express();
 
 
 app.use(logger);
+app.use(language);
 app.use(express.json());
 
 // Todas las rutas del API viven bajo el prefijo /api/v1 (ver src/routes/index.js).
