@@ -1,6 +1,6 @@
 {
   "name": "eventhub-api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "EventHub API: servicio RESTful para la gestión de eventos académicos (Aplicaciones Distribuidas)",
   "main": "src/server.js",
   "type": "commonjs",
