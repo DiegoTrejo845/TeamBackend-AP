@@ -1,4 +1,5 @@
 const ApiError = require('../utils/ApiError');
+const { translate } = require('../i18n');
 const ERROR_CODES = require('../utils/errorCodes');
 
 // Convierte cualquier error en ApiError.
@@ -36,7 +37,10 @@ function errorHandler(err, req, res, next) {
     error: {
       status: apiError.status,
       code: apiError.code,
-      message: apiError.message,
+     message:
+     req.lang === 'en'
+       ? translate(apiError.code, 'en') || apiError.message
+       : apiError.message,
       timestamp: new Date().toISOString(),
     },
   });

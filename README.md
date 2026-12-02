@@ -11,18 +11,22 @@ API RESTful desarrollada con Node.js y Express 5 para la gestión de eventos y p
 ## Instalación y configuración
 
 1. **Clonar el repositorio:**
+
    ```bash
-   git clone [https://github.com/DiegoTrejo845/TeamBackend-AP.git](https://github.com/DiegoTrejo845/TeamBackend-AP.git)
+   git clone https://github.com/DiegoTrejo845/TeamBackend-AP.git
    cd TeamBackend-AP
    ```
 
 2. **Instalar dependencias:**
+
    ```bash
    npm install
    ```
 
 3. **Configurar variables de entorno:**
+
    Crea un archivo `.env` en la raíz del proyecto tomando como base `.env.example` (si existe) con las variables del Sprint 1:
+
    ```env
    PORT=3000
    NODE_ENV=development
@@ -31,10 +35,13 @@ API RESTful desarrollada con Node.js y Express 5 para la gestión de eventos y p
 ## Scripts disponibles
 
 - **Iniciar en modo desarrollo (con recarga automática mediante nodemon):**
+
   ```bash
   npm run dev
   ```
+
 - **Iniciar en modo producción:**
+
   ```bash
   npm start
   ```
@@ -52,7 +59,18 @@ Base: `http://localhost:3000/api/v1`
 | PUT | /speakers/:id | 200 | 400, 404, 409 |
 | DELETE | /speakers/:id | 204 | 404, 409 SPEAKER_HAS_EVENTS |
 
-Todos los errores responden: `{ "error": { "status", "code", "message", "timestamp" } }`.
+Todos los errores responden con el siguiente formato:
+
+```json
+{
+  "error": {
+    "status": 404,
+    "code": "SPEAKER_NOT_FOUND",
+    "message": "Descripción del error",
+    "timestamp": "2026-12-01T19:44:00.000Z"
+  }
+}
+```
 
 ### Probar con Postman
 
@@ -60,6 +78,7 @@ Todos los errores responden: `{ "error": { "status", "code", "message", "timesta
 2. Selecciona el environment **EventHub Local**.
 3. Reinicia el servidor (`npm run dev`) para volver a los datos del seed.
 4. Clic derecho en la colección -> **Run collection** -> **Run**.
+**Credenciales de prueba:** `admin` / `Admin#2026` y `organizador` / `Organiza#2026`.
 
 ## Equipo y flujo de trabajo
 
