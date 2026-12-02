@@ -46,10 +46,29 @@ function updateSpeaker(id, data) {
   ensureEmailIsUnique(data.email, id);
   return speakers.update(id, data);
 }
+function deleteSpeaker(id) {
+  getSpeakerById(id); // lanza 404 si no existe
+  const hasEvents = events.exists((event) => event.speakerId === id);
+  if (hasEvents) {
+    throw ApiError.conflict(
+      'No se puede eliminar el ponente porque tiene eventos asociados',
+      ERROR_CODES.SPEAKER_HAS_EVENTS
+    );
+  }
+  speakers.remove(id);
+}
+
+function remove(req, res){
+    speakersService.deleteSpeaker(req.params.id);
+    res.status(204).end();
+
+}
 
 module.exports = {
   listSpeakers,
   getSpeakerById,
+  remove,
+  deleteSpeaker,
   createSpeaker,
   updateSpeaker,
 };
