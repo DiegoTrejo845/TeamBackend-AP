@@ -19,4 +19,9 @@ function update(req, res) {
   res.status(200).json(speaker);
 }
 
-module.exports = { list, getById, create, update };
+function remove(req, res) {
+  speakersService.deleteSpeaker(req.params.id);
+  res.status(204).end();
+}
+
+module.exports = { list, getById, create, update, remove };
